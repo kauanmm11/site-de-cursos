@@ -1,0 +1,74 @@
+{% extends 'perfil.html' %}
+
+
+
+{% block form_editar_perfil %}
+
+    <div class="container">
+        <div class="row">
+            <hr>
+            <div class="col">
+                <form action="{{ url_for('editar_perfil') }}" method="post" class=" border p-4 mt-2" enctype="multipart/form-data">
+                    {{ editar_perfil_form.csrf_token }}
+                    <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+                    <legend >Editar Perfil</legend>
+                    <fieldset>
+                        <div class="form-group">
+                            {{ editar_perfil_form.nome.label(class='form-control-label') }}
+
+                            {% if editar_perfil_form.nome.errors %}
+                                {{ editar_perfil_form.nome(class='form-control is-invalid') }}
+                                {% for erros in editar_perfil_form.nome.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ erros }}
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                {{ editar_perfil_form.nome(class='form-control') }}
+                            {% endif %}
+                        </div>
+
+                        <div class="form-group">
+                            {{ editar_perfil_form.email.label(class='form-control-label') }}
+
+                            {% if editar_perfil_form.email.errors %}
+                                {{ editar_perfil_form.email(class='form-control is-invalid') }}
+                                {% for erros in editar_perfil_form.email.errors %}
+                                    <div class="invalid-feedback">
+                                        {{ erros }}
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                {{ editar_perfil_form.email(class='form-control') }}
+                            {% endif %}
+                        </div>
+                        <div class="form-group">
+                            {{ editar_perfil_form.foto_perfil.label }}
+                            {{ editar_perfil_form.foto_perfil(class='form-control-file') }}
+                            
+                            {% if editar_perfil_form.foto_perfil.errors %}
+                                {% for erros in editar_perfil_form.foto_perfil.errors %}
+                                    <span class="text-danger">{{ erros }}</span><br>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                        <hr>
+                        <p>Cursos</p>
+                        {% for campo in editar_perfil_form %}
+                            {% if 'curso_' in campo.name %}
+                                <div class="form-group">
+                                    {{ campo(class='form-check-input') }}
+                                    {{ campo.label(class='form-check-input-label') }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+
+                    </fieldset>
+                    {{ editar_perfil_form.botao_submit_editarperfil(class='btn btn-primary mt-2') }}
+                </form>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+

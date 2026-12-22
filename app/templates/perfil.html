@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+  <div class="row d-flex justify-content-center">
+    <div class="col col-md-9 col-lg-7 col-xl-6">
+        <div class="card-body p-4">
+          <div class="d-flex">
+            <div class="flex-shrink-0" style="width: 180px;">
+              <img src="{{ foto_perfil }}" class="img-fluid" style="width: 200px; border-radius: 10px;">
+            </div>
+            <div class="flex-grow-1 ms-3">
+              <h5 class="mb-1">{{ current_user.nome }}</h5>
+              <p class="mb-2 pb-1">{{ current_user.email }}</p>
+              <div class="d-flex justify-content-between rounded-3 p-2 mb-2 bg-body-tertiary">
+                <div>
+                  <p class="small text-muted mb-1">Cursos</p>
+                  {% if 'Não Informado' in current_user.cursos %}
+                      <p class="mb-0">0</p>
+                  {% else: %}
+                      <p class="mb-0">{{ current_user.cursos.count(';') + 1 }}</p>
+                  {% endif %}
+                </div>
+                <div>
+                  <p class="small text-muted mb-1">Post</p>
+                  <p class="mb-0">0</p>
+                </div>
+              </div>
+              <div class="d-flex pt-1">
+                  <a href="{{ url_for('editar_perfil') }}" class="btn btn-outline-primary me-1 flex-grow-1">
+                    Editar Perfil
+                  </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <strong style="font-size: 24px;">Cursos</strong><br>
+            {% for curso in current_user.cursos.split(';') %}
+                <button class="btn btn-success mt-2">{{curso}}</button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+  </div>
+
+{% block form_editar_perfil %}{% endblock %}
+  
+{% endblock %}
+
+

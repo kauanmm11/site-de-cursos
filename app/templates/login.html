@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+<div class="container">
+    <div class="row">
+        <h1>Faça Login pra continuar ou se cadastrar.</h1>
+        <hr>
+        <div class="col">
+            <form action="{{ url_for('login') }}" method="post" class=" border p-4 mt-2">
+                {{ loginform.csrf_token }}
+                <input type="hidden" name="next" value="{{ request.args.get('next', '') }}">
+                <legend >Login</legend>
+                <fieldset>
+                    <div class="form-group">
+                        {{ loginform.email.label(class='form-control-label') }}
+
+                        {% if loginform.email.errors %}
+                            {{ loginform.email(class='form-control is-invalid') }}
+                            {% for erros in loginform.email.errors %}
+                                <div class="invalid-feedback">
+                                    {{ erros }}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            {{ loginform.email(class='form-control') }}
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        {{ loginform.senha.label(class='form-control-label') }}
+
+                        {% if loginform.senha.errors %}
+                            {{ loginform.senha(class='form-control is-invalid') }}
+                            {% for erros in loginform.senha.errors %}
+                                <div class="invalid-feedback">
+                                    {{ erros }}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            {{ loginform.senha(class='form-control') }}
+                        {% endif %}
+                    </div>
+                    <!-- <div class="form-group"> -->
+                        {{ loginform.lembrar_dados.label(class='form-check-input-label') }}
+                        {{ loginform.lembrar_dados(class='form-check-input') }}
+                    <!-- </div> -->
+                </fieldset>
+                {{ loginform.botao_submit_login(class='btn btn-primary') }}
+            </form>
+        </div>
+        <div class="col">
+            
+            <form action="{{ url_for('login') }}" method="post" class=" border p-4 mt-2">
+                {{ cadastrarform.csrf_token }}
+                <legend>Cadastrar</legend>
+                <fieldset>
+                    <div class="form-group">
+                        {{ cadastrarform.nome.label(class='form-control-label') }}
+
+                        {% if cadastrarform.nome.errors %}
+                            {{ cadastrarform.nome(class='form-control is-invalid') }}
+                            {% for erros in cadastrarform.nome.errors %}
+                                <div class="invalid-feedback">
+                                    {{ erros }}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            {{ cadastrarform.nome(class='form-control') }}
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        {{ cadastrarform.email.label(class='form-control-label') }}
+
+                        {% if cadastrarform.email.errors %}
+                            {{ cadastrarform.email(class='form-control is-invalid') }}
+                            {% for erros in cadastrarform.email.errors %}
+                                <div class="invalid-feedback">
+                                    {{ erros }}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            {{ cadastrarform.email(class='form-control') }}
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        {{ cadastrarform.senha.label(class='form-control-label') }}
+
+                        {% if cadastrarform.senha.errors %}
+                            {{ cadastrarform.senha(class='form-control is-invalid') }}
+                            {% for erros in cadastrarform.senha.errors %}
+                                <div class="invalid-feedback">
+                                    {{ erros }}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            {{ cadastrarform.senha(class='form-control') }}
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        {{ cadastrarform.confirmacao.label(class='form-control-label') }}
+                        {% if cadastrarform.confirmacao.errors %}
+                            {{ cadastrarform.confirmacao(class='form-control is-invalid') }}
+                            {% for erros in cadastrarform.confirmacao.errors %}
+                                <div class="invalid-feedback">
+                                    {{ erros }}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            {{ cadastrarform.confirmacao(class='form-control') }}
+                        {% endif %}
+                    </div>
+                </fieldset>
+                {{ cadastrarform.botao_submit_cadastrar(class='btn btn-primary') }}
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
