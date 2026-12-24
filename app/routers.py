@@ -1,5 +1,5 @@
 from flask import render_template, redirect , flash , url_for, request
-from app.form import CadastrarForm, LoginForm, EditarPerfilForm
+from app.form import CadastrarForm, LoginForm, EditarPerfilForm, FormPost
 from app.models import Usuario, Post
 from app import app, db, bcrypt
 from flask_login import login_user, logout_user, current_user, login_required
@@ -7,9 +7,10 @@ import secrets
 import os
 from PIL import Image
 
-@app.route('/')
+@app.route('/', methods=['GET', 'POST'])
 def home():
-    return render_template('home.html')
+    posts = Post.query.all()
+    return render_template('home.html', posts=posts)
     
 @app.route('/contato')
 def contato():
@@ -18,7 +19,8 @@ def contato():
 @app.route('/usuarios')
 @login_required
 def usuarios():
-    return render_template('usuarios.html')
+    usuarios = Usuario.query.all()
+    return render_template('usuarios.html', usuarios=usuarios)
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -65,10 +67,24 @@ def perfil():
     return render_template('perfil.html', foto_perfil=foto_perfil)
 
 
-@app.route('/post/criar')
+@app.route('/post/criar', methods=['GET', 'POST'])
 @login_required
 def criar_post():
-    return render_template('criarpost.html')
+
+    form_post = FormPost()
+    if form_post.validate_on_submit() and 'btn_submit_post' in request.form:
+        post = Post(titulo=form_post.titulo.data, corpo=form_post.corpo.data, autor=current_user)
+        db.session.add(post)
+        db.session.commit()
+        flash('Post criado com sucesso', 'alert-success')
+        return redirect(url_for('home'))
+    if form_post.validate_on_submit() and 'btn_submit_editar' in request.form:
+        pass
+    if form_post.validate_on_submit() and 'btn_submit_excluir' in request.form:
+        pass
+    
+
+    return render_template('criarpost.html', form_post=form_post)
 
 
 

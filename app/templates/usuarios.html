@@ -1,9 +1,48 @@
-{% extends 'base.html' %}
-
-
-{% block conteudo %}
-
-<h1>Usuarios</h1>
-
-{% endblock %}
-
+{% extends 'base.html' %} {% block conteudo %}
+<h1>Usuarios do Curso</h1>
+<hr />
+{% for usuario in usuarios %}
+<div class="row d-flex justify-content-center">
+  <div class="col col-md-9 col-lg-7 col-xl-6">
+    <div class="card-body p-4">
+      <div class="d-flex">
+        <div class="flex-shrink-0" style="width: 180px">
+          <img
+            src="{{ url_for('static',filename='foto_perfil/{}'.format(usuario.foto_perfil)) }}"
+            class="img-fluid"
+            style="width: 200px; border-radius: 10px"
+          />
+        </div>
+        <div class="flex-grow-1 ms-3">
+          <h5 class="mb-1">{{ usuario.nome }}</h5>
+          <p class="mb-2 pb-1">{{ usuario.email }}</p>
+          <div
+            class="d-flex justify-content-between rounded-3 p-2 mb-2 bg-body-tertiary"
+          >
+            <div>
+              <p class="small text-muted mb-1">Cursos</p>
+              {% if 'Não Informado' in usuario.cursos %}
+              <p class="mb-0">0</p>
+              {% else: %}
+              <p class="mb-0">{{ usuario.cursos.count(';') + 1 }}</p>
+              {% endif %}
+            </div>
+            <div>
+              <p class="small text-muted mb-1">Post</p>
+              <p class="mb-0">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+</div>
+<div class="row justify-content-center">
+  <div class="col-5 text-center">
+    <strong style="font-size: 24px;">Cursos</strong><br>
+    {% for curso in current_user.cursos.split(';') %}
+        <button class="btn btn-success mt-2">{{curso}}</button>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %} {% endblock %}

@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileAllowed
 from wtforms.validators import DataRequired, Email, EqualTo, Length, ValidationError
-from wtforms import StringField, PasswordField, EmailField, SubmitField
+from wtforms import StringField, PasswordField, SubmitField, TextAreaField
 from wtforms.fields import BooleanField
 from app.models import Usuario
 from flask_login import current_user
@@ -46,3 +46,10 @@ class EditarPerfilForm(FlaskForm):
             usuario = Usuario.query.filter_by(email=email.data).first()
             if usuario:
                 raise ValidationError('Já existe um usuario com esse e-mail.')
+
+class FormPost(FlaskForm):
+    titulo = StringField('Titulo do Post', validators=[DataRequired()])
+    corpo = TextAreaField('Conteudo do Post', validators=[DataRequired()])
+    btn_submit_post = SubmitField('Criar Post')
+    btn_submit_editar = SubmitField('Editar')
+    btn_submit_excluir = SubmitField('Excluir')
